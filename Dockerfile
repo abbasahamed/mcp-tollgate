@@ -6,7 +6,7 @@ RUN uv sync --locked --no-dev --extra aws --no-install-project
 COPY src src
 RUN uv sync --locked --no-dev --extra aws --no-editable
 
-FROM python:3.12-slim-trixie
+FROM python:3.15-slim-trixie
 RUN useradd --system --uid 10001 --no-create-home tollgate \
     && mkdir /data /config && chown tollgate /data
 COPY --from=build /app/.venv /app/.venv
