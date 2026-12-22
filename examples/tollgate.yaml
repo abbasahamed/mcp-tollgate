@@ -1,0 +1,22 @@
+server:
+  host: 127.0.0.1
+  port: 8080
+  public_url: http://127.0.0.1:8080/mcp
+
+identity:
+  # Local development identity provider, created by `tollgate dev-keys`.
+  # In production, set `issuer` and `jwks_url` to your real one.
+  issuer: http://127.0.0.1/dev-idp
+  audience: tollgate
+  jwks_file: ../.dev/jwks.json
+
+store: { backend: sqlite, path: ../data/tollgate.db }
+audit: { path: ../data/audit.jsonl }
+policy_file: policy.yaml
+lock_file: tools.lock.json
+
+upstreams:
+  # `protocol` pins the MCP revision and saves a round trip per call. Leave it out to negotiate.
+  - { name: docs, url: "http://127.0.0.1:9101/mcp", protocol: "2026-07-28" }
+  - { name: web, url: "http://127.0.0.1:9102/mcp", protocol: "2026-07-28" }
+  - { name: crm, url: "http://127.0.0.1:9103/mcp", protocol: "2026-07-28" }

@@ -1,0 +1,40 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f5, #151816);
+  --panel: light-dark(#fff, #1e2320);
+  --text: light-dark(#1a201c, #e6ebe7);
+  --muted: light-dark(#5a665f, #9aa69f);
+  --line: light-dark(#d9dfda, #333b36);
+  --ok: light-dark(#176b3a, #6fcf97);
+  --wait: light-dark(#8a5300, #f0b65a);
+  --no: light-dark(#a8281e, #f28b80);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); background: var(--panel); }
+h1 { font-size: 1.15rem; margin: 0; }
+h2 { font-size: 1rem; margin: 2rem 0 .75rem; }
+main { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+#status, .hint, .meta { color: var(--muted); margin: 0; font-size: .875rem; }
+#login { max-width: 30rem; margin: 4rem auto; }
+label { font-weight: 600; }
+.row { display: flex; gap: .5rem; margin: .5rem 0; }
+input { flex: 1; min-width: 0; }
+input, button { font: inherit; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--text); }
+button { cursor: pointer; font-weight: 600; }
+button:hover { border-color: var(--muted); }
+:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+button.approve { background: var(--ok); color: var(--panel); border-color: var(--ok); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: .75rem; }
+.card h3 { margin: 0; font: 600 1rem ui-monospace, monospace; }
+pre { background: var(--bg); padding: .75rem; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: 13px/1.5 ui-monospace, monospace; }
+.scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+th, td { text-align: left; padding: .5rem .75rem; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.allow { color: var(--ok); } td.deny, td.denied_by_human { color: var(--no); } td.pending_approval { color: var(--wait); }
+td.effect { font-weight: 600; }

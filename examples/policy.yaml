@@ -1,0 +1,82 @@
+# Default deny. Most restrictive match wins: deny > require_approval > allow. Order never matters.
+version: 1
+
+# An agent is an OAuth client. Its roles are assigned here, not claimed by its token.
+agents:
+  support-agent: { roles: [support] }
+  research-agent: { roles: [research] }
+  ops-agent: { roles: [support, research] }
+
+# What each tool does to a session. A tool that is not declared here cannot be called.
+#   adds:   labels the session carries from now on
+#   egress: the tool can move data out of the company
+tools:
+  docs__list_documents: {}
+  docs__read_document: {}
+  web__fetch: { adds: [untrusted], egress: true }
+  crm__read_ticket: { adds: [untrusted] }
+  crm__get_customer: { adds: [confidential] }
+  crm__reply_ticket: { egress: true }
+  crm__send_email: { egress: true }
+  crm__refund: {}
+
+rules:
+  - id: read-public-docs
+    effect: allow
+    roles: [support, research]
+    tools: [docs__list_documents]
+  - id: read-public-docs-by-path
+    effect: allow
+    roles: [support]
+    tools: [docs__read_document]
+    when: { path: { under_path: [/public] } }
+  - id: read-engineering-docs
+    effect: allow
+    roles: [research]
+    tools: [docs__read_document]
+    when: { path: { under_path: [/public, /engineering] } }
+
+  - id: fetch-partner-docs
+    effect: allow
+    roles: [research]
+    tools: [web__fetch]
+    when: { url: { host_in: [docs.partner.example], max_length: 200 } }
+
+  - id: handle-tickets
+    effect: allow
+    roles: [support]
+    tools: [crm__read_ticket, crm__get_customer, crm__reply_ticket]
+
+  - id: small-refund
+    effect: allow
+    roles: [support]
+    tools: [crm__refund]
+    when: { amount: { min: 0.01, max: 100 } }
+  - id: large-refund
+    effect: require_approval
+    roles: [support]
+    tools: [crm__refund]
+    when: { amount: { min: 100.01, max: 1000 } }
+
+  - id: internal-email
+    effect: allow
+    roles: [support]
+    tools: [crm__send_email]
+    when: { to: { email_domain_in: [acme.example] } }
+  - id: external-email
+    effect: require_approval
+    roles: [support]
+    tools: [crm__send_email]
+    when: { to: { email_domain_in: [acme.example], negate: true } }
+
+# Prompt injection needs three things at once: untrusted input, private data and a way out.
+# A session may have any two. The third needs a person, or is refused.
+flow:
+  - id: tainted-session-web
+    session_has: [untrusted, confidential]
+    tools: [web__*]
+    effect: deny
+  - id: tainted-session-message
+    session_has: [untrusted, confidential]
+    tools: [crm__reply_ticket, crm__send_email]
+    effect: require_approval

@@ -1,0 +1,59 @@
+[project]
+name = "mcp-tollgate"
+version = "0.1.0"
+description = "A zero-trust security gateway between AI agents and their MCP tools."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=2.4,<3",
+    "httpx2>=2.18",
+    "pyjwt[crypto]>=2.15",
+    "pydantic>=2.14",
+    "pyyaml>=6.0",
+    "jsonschema>=4.26",
+    "prometheus-client>=0.21",
+    "starlette>=1.0",
+    "uvicorn>=0.50",
+]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.40"]
+
+[project.scripts]
+tollgate = "tollgate.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9", "pytest-xdist>=3.6", "ruff>=0.12", "mypy>=1.17", "moto[dynamodb]>=5.1", "boto3>=1.40", "types-pyyaml", "types-jsonschema"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tollgate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-n 4 --dist loadgroup"
+
+[tool.ruff]
+line-length = 118
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "ASYNC221"]
+"demo/*" = ["S"]
+"bench/*" = ["S"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*"]
+ignore_missing_imports = true

@@ -1,0 +1,16 @@
+# Goes to /config/tollgate.yaml in your image, next to policy.yaml and tools.lock.json.
+server:
+  host: 0.0.0.0
+  port: 8080
+  public_url: https://tollgate.internal.example.com/mcp
+
+identity:
+  issuer: https://idp.example.com
+  audience: tollgate
+  jwks_url: https://idp.example.com/.well-known/jwks.json
+
+store: { backend: dynamodb, table: tollgate }
+audit: { path: /data/audit.jsonl, stdout: true }
+
+upstreams:
+  - { name: crm, url: "https://crm-mcp.internal.example.com/mcp" }

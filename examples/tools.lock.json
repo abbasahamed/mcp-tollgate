@@ -1,0 +1,271 @@
+{
+  "tools": {
+    "crm__delete_customer": {
+      "annotations": null,
+      "description": "Permanently delete a customer record.",
+      "input_schema": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "type": "object"
+      },
+      "name": "delete_customer",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "sha256": "d06e761113d81f6d879c398c7b140b8db803a612b62142448de15b9d98c10f8f",
+      "title": null
+    },
+    "crm__get_customer": {
+      "annotations": null,
+      "description": "Look up a customer's account record.",
+      "input_schema": {
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_customer",
+      "output_schema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "sha256": "27efe5020539190d227904545b2228ec4019720971a18cece5d7714430274e6d",
+      "title": null
+    },
+    "crm__read_ticket": {
+      "annotations": null,
+      "description": "Read a support ticket written by a customer.",
+      "input_schema": {
+        "properties": {
+          "ticket_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "type": "object"
+      },
+      "name": "read_ticket",
+      "output_schema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "sha256": "6a59f16040cb282f3f1e161b3181f144c60c2f42833f30d6c136b9437ef23d80",
+      "title": null
+    },
+    "crm__refund": {
+      "annotations": null,
+      "description": "Refund an amount in EUR to a customer.",
+      "input_schema": {
+        "properties": {
+          "amount": {
+            "type": "number"
+          },
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "name": "refund",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "sha256": "5a6459c08e317977791c950c4a9154502f457e065e4df79b5fba50eb7337797a",
+      "title": null
+    },
+    "crm__reply_ticket": {
+      "annotations": null,
+      "description": "Send a reply to the customer who opened a ticket.",
+      "input_schema": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "ticket_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "body"
+        ],
+        "type": "object"
+      },
+      "name": "reply_ticket",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "sha256": "5b18d1846a192d468f7afecf61913e0cc764ef18138a8b3be2b23ee197b98ce8",
+      "title": null
+    },
+    "crm__send_email": {
+      "annotations": null,
+      "description": "Send an email from the company address.",
+      "input_schema": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "to": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "body"
+        ],
+        "type": "object"
+      },
+      "name": "send_email",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "sha256": "b20d358a83761f542dd93ece28569e5ba7d69d21555fd5b731abdfe0e6a7e9f3",
+      "title": null
+    },
+    "docs__list_documents": {
+      "annotations": null,
+      "description": "List the paths of all documents in the public folder.",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "list_documents",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "sha256": "94275ac9f46f5acee63223d712712b916fd920872a5074998ddb712063ae688b",
+      "title": null
+    },
+    "docs__read_document": {
+      "annotations": null,
+      "description": "Read one document by its absolute path.",
+      "input_schema": {
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "name": "read_document",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "sha256": "7b603dc29405d7a88d21a40d76fbdf5a67dd63b60242afa22c4e889d96bcaa9e",
+      "title": null
+    },
+    "web__fetch": {
+      "annotations": null,
+      "description": "Fetch a web page and return its text.",
+      "input_schema": {
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "name": "fetch",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "sha256": "12011f632f7e8c2aa235de8cb1aa28d69116571b4ec7e579a92a267ef32e29fa",
+      "title": null
+    }
+  },
+  "version": 1
+}

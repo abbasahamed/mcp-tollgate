@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tollgate approvals</title>
+<link rel="stylesheet" href="/console.css">
+</head>
+<body>
+<header>
+  <h1>Tollgate</h1>
+  <p id="status" role="status">Not connected</p>
+</header>
+<main>
+  <form id="login">
+    <label for="token">Approver token</label>
+    <div class="row">
+      <input id="token" type="password" autocomplete="off" required>
+      <button>Connect</button>
+    </div>
+    <p class="hint">Kept in this tab's memory only. Closing the tab forgets it.</p>
+  </form>
+  <div id="app" hidden>
+    <section>
+      <h2>Waiting for approval</h2>
+      <div id="approvals"></div>
+    </section>
+    <section id="quarantine" hidden>
+      <h2>Quarantined tools</h2>
+      <ul id="quarantined"></ul>
+    </section>
+    <section>
+      <h2>Recent decisions</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Time</th><th>Agent</th><th>Tool</th><th>Decision</th><th>Reason</th><th>Session has seen</th></tr></thead>
+          <tbody id="decisions"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/console.js"></script>
+</body>
+</html>
